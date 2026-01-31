@@ -1,4 +1,4 @@
-# Brochures (NIA-style)
+# Brochures
 
 This app fetches brochure data from
 `https://mobile-s3-test-assets.aws-sdlc-bonial.com/shelf.json`, filters for
