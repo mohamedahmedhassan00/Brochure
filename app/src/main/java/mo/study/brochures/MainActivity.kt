@@ -7,11 +7,13 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.rememberNavController
 import dagger.hilt.android.AndroidEntryPoint
-import mo.study.brochures.ui.theme.BrochuresTheme
-import mo.study.brochures.ui.BrochureScreen
+import mo.study.brochures.navigation.BROCHURES_ROUTE
+import mo.study.brochures.navigation.brochuresGraph
+import mo.study.core_ui.theme.BrochuresTheme
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -20,8 +22,15 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             BrochuresTheme {
+                val navController = rememberNavController()
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    BrochureScreen(modifier = Modifier.padding(innerPadding))
+                    NavHost(
+                        navController = navController,
+                        startDestination = BROCHURES_ROUTE,
+                        modifier = Modifier.padding(innerPadding)
+                    ) {
+                        brochuresGraph()
+                    }
                 }
             }
         }
